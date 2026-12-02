@@ -1,16 +1,16 @@
 # RB4011 OpenWrt source • Linux 6.18.36
 
-[العربية](RELEASE.ar.md) · [Build guide](README.md) · [GitHub release](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-clean-20261130.1)
+[العربية](RELEASE.ar.md) · [Build guide](README.md) · [GitHub release](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-source-2026.12.03)
 
 Ahmed Al-Muhammadi maintains this project. [Copyright © 2026 stackova](NOTICE.md)
 
-Tag `rb4011-clean-20261130.1` identifies the source for the **wired MikroTik RB4011iGS+RM**. The build identifier is `rb4011-clean-20261130.1-4b370c5097d6`. You can build from a Git checkout or use the complete source bundle below.
+Tag `rb4011-source-2026.12.03` identifies the source for the **wired MikroTik RB4011iGS+RM**. The build identifier is `rb4011-clean-20261130.1-4b370c5097d6`. You can build from a Git checkout or use the complete source bundle below.
 
 | Download | Contents |
 | --- | --- |
-| [RB4011-OpenWrt-clean-source.zip](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-clean-20261130.1/RB4011-OpenWrt-clean-source.zip) | Complete build-profile source, board drivers, pinned OpenWrt and Linux source, and five feed archives. Includes the original build instructions and `SHA256SUMS` for all 208 payload files. |
-| [rb4011-clean-download-sources.tar](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-clean-20261130.1/rb4011-clean-download-sources.tar) | Optional cache of 110 toolchain and package source archives used for the build. Its internal `DL-SHA256SUMS` covers every archive. |
-| [SOURCE-SHA256SUMS](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-clean-20261130.1/SOURCE-SHA256SUMS) | SHA-256 checksums for the two downloads, also tracked in [build-info/SOURCE-SHA256SUMS](build-info/SOURCE-SHA256SUMS). |
+| [RB4011-OpenWrt-clean-source.zip](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-source-2026.12.03/RB4011-OpenWrt-clean-source.zip) | Complete build-profile source, board drivers, pinned OpenWrt and Linux source, and five feed archives. Includes the original build instructions and `SHA256SUMS` for all 208 payload files. |
+| [rb4011-clean-download-sources.tar](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-source-2026.12.03/rb4011-clean-download-sources.tar) | Optional cache of 110 toolchain and package source archives used for the build. Its internal `DL-SHA256SUMS` covers every archive. |
+| [SOURCE-SHA256SUMS](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-source-2026.12.03/SOURCE-SHA256SUMS) | SHA-256 checksums for the two downloads, also tracked in [build-info/SOURCE-SHA256SUMS](build-info/SOURCE-SHA256SUMS). |
 
 Download the three files into the same directory and verify them before extracting either archive.
 

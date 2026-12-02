@@ -1,6 +1,6 @@
 # OpenWrt للراوتر MikroTik RB4011iGS+RM
 
-[English](README.md) · [إصدار السورس](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-clean-20261130.1)
+[English](README.md) · [إصدار السورس](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-source-2026.12.03)
 
 يتولى Ahmed Al-Muhammadi صيانة المشروع. [حقوق النشر © 2026 stackova](NOTICE.md)
 
@@ -25,7 +25,7 @@
 استخدم حساب مستخدم عادي على Linux مع Python 3 ومتطلبات بناء OpenWrt. عند استخدام WSL، ضع مجلد البناء داخل نظام ملفات Linux. اختر **مساراً جديداً لمجلد البناء لا يحتوي على مسافات**. [متطلبات بناء OpenWrt](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem)
 
 ```sh
-git clone --branch rb4011-clean-20261130.1 https://github.com/stackova7/openwrt-rb4011.git
+git clone --branch rb4011-source-2026.12.03 https://github.com/stackova7/openwrt-rb4011.git
 cd openwrt-rb4011
 repo="$(pwd -P)"
 work="$HOME/rb4011-clean-build"

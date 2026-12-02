@@ -1,6 +1,6 @@
 # OpenWrt for MikroTik RB4011iGS+RM
 
-[العربية](README.ar.md) · [Source release](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-clean-20261130.1)
+[العربية](README.ar.md) · [Source release](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-source-2026.12.03)
 
 Ahmed Al-Muhammadi maintains this project. [Copyright © 2026 stackova](NOTICE.md)
 
@@ -25,7 +25,7 @@ On first boot, connect the computer directly to Ether1, obtain an address by DHC
 Use a regular user account on Linux, Python 3 and the OpenWrt host build prerequisites. Under WSL, keep the build directory on the Linux filesystem. Choose a **new build directory with no spaces**. [OpenWrt build prerequisites](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem)
 
 ```sh
-git clone --branch rb4011-clean-20261130.1 https://github.com/stackova7/openwrt-rb4011.git
+git clone --branch rb4011-source-2026.12.03 https://github.com/stackova7/openwrt-rb4011.git
 cd openwrt-rb4011
 repo="$(pwd -P)"
 work="$HOME/rb4011-clean-build"
