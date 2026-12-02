@@ -2,7 +2,7 @@
 
 [English](README.md) · [إصدار السورس](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-source-2026.12.03)
 
-يتولى Ahmed Al-Muhammadi صيانة المشروع. [حقوق النشر © 2026 stackova](NOTICE.md)
+يتولى Ahmed Al-Muhammadi صيانة المشروع. [فيسبوك](https://www.facebook.com/Ahmeddev23) · [حقوق النشر © 2026 stackova](NOTICE.md)
 
 هذا المشروع إصدار مجتمعي من OpenWrt مخصّص لطراز **MikroTik RB4011iGS+RM السلكي**. يضم تعريفات لوحة Alpine ومنافذ Ethernet، وتخطيط ذاكرة NAND وآلية تصحيح أخطائها، وملفّي إعداد لبناء نظام دائم أو نسخة تجريبية تعمل من الذاكرة. عند الإقلاع الأول تتاح واجهتا LuCI وSSH عبر **Ether1**.
 

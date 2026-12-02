@@ -2,7 +2,7 @@
 
 [العربية](README.ar.md) · [Source release](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-source-2026.12.03)
 
-Ahmed Al-Muhammadi maintains this project. [Copyright © 2026 stackova](NOTICE.md)
+Ahmed Al-Muhammadi maintains this project. [Facebook](https://www.facebook.com/Ahmeddev23) · [Copyright © 2026 stackova](NOTICE.md)
 
 This community OpenWrt port targets the **wired MikroTik RB4011iGS+RM**. It includes the Alpine board and Ethernet drivers, the NAND layout and error correction, and build profiles for a persistent system and a RAM trial. The first-boot configuration provides LuCI and SSH on **Ether1**.
 
