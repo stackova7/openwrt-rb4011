@@ -2,6 +2,8 @@
 
 [English](RELEASE.md) · [دليل البناء](README.ar.md) · [صفحة الإصدار في GitHub](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-clean-20261130.1)
 
+يتولى Ahmed Al-Muhammadi صيانة المشروع. [حقوق النشر © 2026 stackova](NOTICE.md)
+
 تحدّد العلامة `rb4011-clean-20261130.1` نسخة السورس المخصّصة للراوتر **MikroTik RB4011iGS+RM السلكي**. معرّف البناء هو `rb4011-clean-20261130.1-4b370c5097d6`. يمكنك البناء من نسخة Git أو استخدام حزمة السورس الكاملة أدناه.
 
 | التنزيل | المحتوى |

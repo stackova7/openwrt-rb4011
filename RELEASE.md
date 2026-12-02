@@ -2,6 +2,8 @@
 
 [العربية](RELEASE.ar.md) · [Build guide](README.md) · [GitHub release](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-clean-20261130.1)
 
+Ahmed Al-Muhammadi maintains this project. [Copyright © 2026 stackova](NOTICE.md)
+
 Tag `rb4011-clean-20261130.1` identifies the source for the **wired MikroTik RB4011iGS+RM**. The build identifier is `rb4011-clean-20261130.1-4b370c5097d6`. You can build from a Git checkout or use the complete source bundle below.
 
 | Download | Contents |
