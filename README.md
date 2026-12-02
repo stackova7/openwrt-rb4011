@@ -1,60 +1,55 @@
 # OpenWrt for MikroTik RB4011iGS+RM
 
-نسخة مستقلة من مشروع OpenWrt للراوتر السلكي **MikroTik RB4011iGS+RM**. تضم تعريفات اللوحة ومنافذ الشبكة وNAND، وإعدادات LuCI وSSH، ووصفة بناء صورتَي التشغيل الدائم والتجربة في الذاكرة. هذه نقطة أساس يمكن الرجوع إليها قبل تخصيص أي تطبيق.
+[العربية](README.ar.md) · [Source release](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-clean-20261130.1)
 
-| الخاصية | القيمة |
+This community OpenWrt port targets the **wired MikroTik RB4011iGS+RM**. It includes the Alpine board and Ethernet drivers, the NAND layout and error correction, and build profiles for a persistent system and a RAM trial. The first-boot configuration provides LuCI and SSH on **Ether1**.
+
+| Component | Configuration |
 | --- | --- |
-| اللوحة | `mikrotik,rb4011igs-rm` |
-| هدف OpenWrt | `alpine/mikrotik`، معالج ARMv7 |
-| النواة | Linux `6.18.36` |
-| إصدار البناء | `rb4011-clean-20261130.1-4b370c5097d6` |
-| إدارة البناء النظيف | صِل الكمبيوتر بمنفذ **Ether1** (`lan1`). يحصل الكمبيوتر على عنوان عبر DHCP وتتوفر LuCI على `10.66.77.1`. عيّن كلمة مرور `root` من الاتصال المباشر عند الإعداد الأول. |
+| Board | `mikrotik,rb4011igs-rm` |
+| OpenWrt target | `alpine/mikrotik`, ARMv7 |
+| Kernel | Linux `6.18.36` |
+| Build identifier | `rb4011-clean-20261130.1-4b370c5097d6` |
+| Initial management | Ether1 (`lan1`), `10.66.77.1/24`, with DHCP for the attached computer |
 
-هذا إصدار مجتمعي مخصّص لهذا الطراز. فُحصت صور هذا الإصدار على كمبيوتر البناء. تطابقت النواة داخل صورة UBI مع ملف ELF، وأظهر فحص صورة تجربة RAM أن أقسام الفلاش الستة للقراءة فقط. اختبار الإقلاع على الراوتر والحفظ بعد فصل الكهرباء ما زال مطلوباً **لهذه الصور بعينها**. يستخدم إصدار NAND تخطيط RouterBOOT خاصاً، ولا يدعم التثبيت أو الترقية من زر **Flash image** في LuCI.
+## Hardware and verification
 
-## محتويات المشروع
+An earlier OpenWrt build ran on a physical RB4011iGS+RM. The exact images described here were built and inspected on the build host. The persistent UBI contains a single file, `/kernel`, byte-for-byte identical to the standalone ELF. The RAM-trial device tree marks all six flash partitions read-only. On-board boot and persistence after power loss are still unverified for these exact images. The public release distributes source. The prebuilt images are kept locally. [Persistent image report](build-info/firmware-verification.json) · [RAM-trial report](build-info/ram-trial-verification.json)
 
-| المسار | المحتوى |
-| --- | --- |
-| [source/profile/target](source/profile/target) | شجرة تعريفات اللوحة، درايفرات Alpine وملفات DTS وتصحيحات النواة. |
-| [source/profile](source/profile) | إعدادات البناء والشبكة والتخزين، تثبيت إصدارات الحزم وسكربت إخراج صورة UBI. |
-| [source/upstream](source/upstream) و[vendor](vendor) | أرشيفات السورس لخمسة مستودعات حزم بإصدارات محددة، وتعديل إصدار النواة، وأرشيف قاعدة OpenWrt المضغوط. |
-| [source/SHA256SUMS](source/SHA256SUMS) | بصمات الملفات الأصلية لحزمة السورس، بما فيها النواة. |
-| [build-info](build-info) | قائمة حزم البناء ونتائج فحص الصور وبصمات ملفات الإصدار. |
-| `release-assets/` | مجلد محلي للنسخة الاحتياطية الكاملة ومرفقات GitHub Release. قائمة الملفات في [دليل الإصدار](RELEASE.md). |
+On first boot, connect the computer directly to Ether1, obtain an address by DHCP, open LuCI at `10.66.77.1`, and set the root password. The remaining ports start unassigned. The persistent profile uses the existing UBI volume named `overlay` and stores its settings under `rb4011-clean-v1`. It falls back to RAM if that volume is unavailable. The custom RouterBOOT partition layout does not support LuCI's **Flash image** workflow.
 
-## تحضير السورس وبناؤه
+## Build from source
 
-استخدم Linux بحساب مستخدم عادي مع Python 3 ومتطلبات بناء OpenWrt. على WSL، اختر مجلد بناء **داخل نظام ملفات Linux** بمسار خالٍ من المسافات. مجلد المستودع نفسه يمكن أن يحتوي مسافات. [متطلبات بناء OpenWrt](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem)
-
-نفّذ من جذر المستودع. يستعيد الأمر الأول أرشيف OpenWrt من النسخة المضغوطة الموجودة في Git. يستخدم أرشيف النواة المحلي إن توفر، أو يستخرجه من حزمة السورس الموجودة في `release-assets/`، أو ينزّله من kernel.org. تُفحص البصمة قبل الاستخدام.
+Use a regular user account on Linux, Python 3 and the OpenWrt host build prerequisites. Under WSL, keep the build directory on the Linux filesystem. Choose a **new build directory with no spaces**. [OpenWrt build prerequisites](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem)
 
 ```sh
+git clone --branch rb4011-clean-20261130.1 https://github.com/stackova7/openwrt-rb4011.git
+cd openwrt-rb4011
 repo="$(pwd -P)"
+work="$HOME/rb4011-clean-build"
+
 python3 "$repo/restore_upstream.py"
 (cd "$repo/source" && sha256sum -c SHA256SUMS)
-work="$HOME/rb4011-clean-build"
 sh "$repo/source/prepare.sh" "$work" persistent
 ```
 
-يجب أن يكون `$work` مساراً جديداً. إذا احتفظت بحزمة تنزيلات هذا الإصدار وتريد استعمال النسخ المحفوظة للحزم وأدوات الترجمة، نفّذ الخطوة الاختيارية التالية قبل `make`. ثم تحقّق من كل ملف داخلها.
+The restore step expands the pinned OpenWrt archive from Git and obtains Linux 6.18.36 from kernel.org when a verified local copy is unavailable. For an offline build, place the two optional release archives in `release-assets/` before running the commands above. The ZIP supplies the kernel source, and the TAR supplies the toolchain and package downloads. With the host prerequisites installed, continue in the same shell. [Release downloads and checksums](RELEASE.md)
 
 ```sh
-(cd "$work/openwrt" && tar -xf "$repo/release-assets/rb4011-clean-download-sources.tar" && sha256sum -c DL-SHA256SUMS)
-```
-
-أكمل البناء وتحقق من قائمة حزم الصورة.
-
-```sh
-make -C "$work/openwrt" -j4
-manifest="$work/openwrt/bin/targets/alpine/mikrotik/openwrt-alpine-mikrotik-mikrotik_rb4011igs_rm.manifest"
-sh "$repo/source/verify-profile.sh" "$work/openwrt" "$manifest"
+tree="$work/openwrt"
+cache="$repo/release-assets/rb4011-clean-download-sources.tar"
+if [ -f "$cache" ]; then
+    (cd "$tree" && tar -xf "$cache" && sha256sum -c DL-SHA256SUMS)
+fi
+make -C "$tree" -j4
+target="$tree/bin/targets/alpine/mikrotik"
+sh "$repo/source/verify-profile.sh" "$tree" "$target/openwrt-alpine-mikrotik-mikrotik_rb4011igs_rm.manifest"
 mkdir -p "$work/images"
-sh "$repo/source/profile/wrap-kernel.sh" "$work/openwrt" "$work/images"
+sh "$repo/source/profile/wrap-kernel.sh" "$tree" "$work/images"
 ```
 
-لصورة التجربة، اختر مسار بناء جديداً واستخدم `trial` في `prepare.sh`، ثم نفّذ `make`. ملف الإقلاع للتجربة هو `bin/targets/alpine/mikrotik/openwrt-alpine-mikrotik-mikrotik_rb4011igs_rm-initramfs-kernel.bin` داخل شجرة OpenWrt الناتجة. يتضمن الملف ELF الذي يستعمله RouterBOOT للإقلاع من الشبكة. احتفظ باسم يميّزه عن ملف التشغيل الدائم. [تفاصيل التخزين والبناء الأصلي](source/README.md)
+The persistent outputs are `rb4011-clean-initramfs.elf` and `rb4011-clean-kernel.ubi` under `$work/images/`. To build the RAM trial, repeat preparation with a different new work directory and the `trial` argument, then run `make`. Use `openwrt-alpine-mikrotik-mikrotik_rb4011igs_rm-initramfs-kernel.bin` from that build's target directory as the RouterBOOT netboot ELF.
 
-## أصول الكود والتراخيص
+## Source and licensing
 
-قاعدة OpenWrt عند المراجعة `4b370c5097d62e7adb8bb94acdbc9b682f3bf75f`. يعيد سكربت التحضير تغيير إصدار النواة في شجرة البناء إلى 6.18.36 ويطبق تعريفات Alpine. تحدد قائمة المستودعات مراجعة كل feed. تحتفظ مكوّنات OpenWrt والنواة وتعريفات Annapurna Labs وملفات اللوحة بإشعارات النسب وشروط الترخيص الواردة في ملفاتها. [قاعدة OpenWrt](https://github.com/openwrt/openwrt/tree/4b370c5097d62e7adb8bb94acdbc9b682f3bf75f) · [مراجعات الحزم](source/profile/pinned-feeds.conf) · [نص الترخيص المرفق بالملف التعريفي](source/profile/LICENSE-GPL-2.0.txt)
+The OpenWrt base is pinned to `4b370c5097d62e7adb8bb94acdbc9b682f3bf75f`. Preparation reverses the upstream kernel-version bump in the working tree to select Linux 6.18.36. The five feeds are also pinned. The board drivers and upstream components retain their original copyright and licence notices. [Board sources](source/profile/target) · [Feed revisions](source/profile/pinned-feeds.conf) · [Original build notes and provenance](source/README.md) · [Profile licence](source/profile/LICENSE-GPL-2.0.txt)

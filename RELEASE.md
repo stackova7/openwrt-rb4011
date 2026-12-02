@@ -1,28 +1,21 @@
-# إصدار OpenWrt للـ RB4011
+# RB4011 OpenWrt source • Linux 6.18.36
 
-فرع Git الرئيسي `main`، وعلامة نسخة الأساس `rb4011-clean-20261130.1`. يصلح `openwrt-rb4011` اسماً للمستودع على GitHub. يُستخدم مجلد `4011 github` المحلي كمشروع Git مستقل.
+[العربية](RELEASE.ar.md) · [Build guide](README.md) · [GitHub release](https://github.com/stackova7/openwrt-rb4011/releases/tag/rb4011-clean-20261130.1)
 
-## ملفات الإصدار
+Tag `rb4011-clean-20261130.1` identifies the source for the **wired MikroTik RB4011iGS+RM**. The build identifier is `rb4011-clean-20261130.1-4b370c5097d6`. You can build from a Git checkout or use the complete source bundle below.
 
-| الملف في `release-assets/` | الاستخدام |
+| Download | Contents |
 | --- | --- |
-| `RB4011-OpenWrt-clean-source.zip` | السورس الكامل المحفوظ لهذا البناء، بما فيه OpenWrt وLinux والـfeeds الخمسة وتعريفات الـ4011 وسكربتات البناء. |
-| `rb4011-clean-download-sources.tar` | حزمة أرشيفات التنزيل المستخدمة في البناء، بما فيها مصادر الأدوات والحزم. تضم قائمة تحقق داخلية باسم `DL-SHA256SUMS`. |
-| `rb4011-clean-kernel.ubi` | صورة قسم النواة للبناء الدائم. |
-| `rb4011-clean-initramfs.elf` | نواة ELF الموجودة داخل صورة UBI الدائمة. |
-| `rb4011-clean-ram-trial-readonly.elf` | صورة تجربة الإقلاع في الذاكرة وكل أقسام الفلاش فيها للقراءة فقط. |
-| `SHA256SUMS` | بصمات الملفات الخمسة، مطابق للملف المتتبّع في [build-info](build-info/SHA256SUMS). |
+| [RB4011-OpenWrt-clean-source.zip](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-clean-20261130.1/RB4011-OpenWrt-clean-source.zip) | Complete build-profile source, board drivers, pinned OpenWrt and Linux source, and five feed archives. Includes the original build instructions and `SHA256SUMS` for all 208 payload files. |
+| [rb4011-clean-download-sources.tar](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-clean-20261130.1/rb4011-clean-download-sources.tar) | Optional cache of 110 toolchain and package source archives used for the build. Its internal `DL-SHA256SUMS` covers every archive. |
+| [SOURCE-SHA256SUMS](https://github.com/stackova7/openwrt-rb4011/releases/download/rb4011-clean-20261130.1/SOURCE-SHA256SUMS) | SHA-256 checksums for the two downloads, also tracked in [build-info/SOURCE-SHA256SUMS](build-info/SOURCE-SHA256SUMS). |
 
-للتحقق من النسخة المحلية، نفّذ من جذر المستودع:
+Download the three files into the same directory and verify them before extracting either archive.
 
 ```sh
-(cd release-assets && sha256sum -c ../build-info/SHA256SUMS)
+sha256sum -c SOURCE-SHA256SUMS
 ```
 
-## النشر على GitHub
+For a Git checkout, put the optional archives in `release-assets/` and follow the [build guide](README.md). For a standalone build from the complete ZIP, extract it under Linux and follow the `README.md` inside. That README preserves the original build notes and source revisions.
 
-1. أنشئ مستودعاً فارغاً بالحساب ومستوى الخصوصية المطلوبين.
-2. أضف عنوانه كوجهة `origin` لهذا المشروع، ثم ارفع الفرع `main` والعلامة `rb4011-clean-20261130.1`.
-3. أنشئ GitHub Release من العلامة نفسها وأرفق الملفات الستة المبينة أعلاه. اذكر في وصف الإصدار أن صور هذا البناء اجتازت فحص الملفات، وأن اختبار الإقلاع على العتاد لهذه الملفات ما زال مطلوباً.
-
-يعيد مستنسخ Git جديد إنشاء مدخلات البناء باستخدام `restore_upstream.py`. يستطيع من احتفظ بحزمتي السورس والتنزيلات إعادة تجهيز مدخلات البناء محلياً. [توثيق GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+The public release provides source and verification records. The persistent ELF, its kernel UBI and the read-only RAM-trial ELF remain local build outputs. All three passed file-level inspection. An earlier OpenWrt build ran on this model. Hardware boot and power-cycle persistence for the exact images identified by these reports remain unverified. [Package manifest](build-info/firmware.manifest) · [Persistent image report](build-info/firmware-verification.json) · [RAM-trial report](build-info/ram-trial-verification.json)
