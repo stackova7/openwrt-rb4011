@@ -1,0 +1,60 @@
+#!/bin/sh
+# The RB4011 boots an initramfs ELF from its kernel UBI. Keep writable data
+# on the board's existing UBIFS, in a subtree reserved for this profile.
+rb4011_storage_msg() {
+	echo "RB4011 settings: $*" > /dev/console
+}
+
+rb4011_mount_settings() {
+	local mtd sysdev device vol mountpoint stored dir mounted layer failed
+	[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = "mikrotik,rb4011igs-rm" ] || return 0
+	[ ! -e /etc/rb4011-ram-trial ] || { rb4011_storage_msg 'RAM trial; settings are temporary'; return 0; }
+	mtd="$(sed -n 's/^mtd\([0-9]*\): [^ ]* [^ ]* "ubi"$/\1/p' /proc/mtd)"
+	[ -n "$mtd" ] || { rb4011_storage_msg 'data partition unavailable; RAM mode'; return 0; }
+	rb4011_find_ubi() {
+		local p
+		for p in /sys/class/ubi/ubi[0-9]*; do
+			[ -r "$p/mtd_num" ] || continue
+			[ "$(cat "$p/mtd_num")" = "$mtd" ] && { basename "$p"; return 0; }
+		done
+		return 1
+	}
+	device="$(rb4011_find_ubi)"
+	if [ -z "$device" ]; then
+		ubiattach /dev/ubi_ctrl -m "$mtd" >/dev/null 2>&1 || { rb4011_storage_msg 'cannot attach existing UBI; RAM mode'; return 0; }
+		device="$(rb4011_find_ubi)"
+	fi
+	[ -n "$device" ] || { rb4011_storage_msg 'UBI device unavailable; RAM mode'; return 0; }
+	vol=''
+	for sysdev in /sys/class/ubi/"${device}"_*; do
+		[ -r "$sysdev/name" ] || continue
+		if [ "$(cat "$sysdev/name")" = 'overlay' ]; then vol="${sysdev##*/}"; break; fi
+	done
+	[ -n "$vol" ] || { rb4011_storage_msg 'existing overlay volume not found; RAM mode'; return 0; }
+	mountpoint="$(awk -v by_name="$device:overlay" -v by_dev="/dev/$vol" '$3 == "ubifs" && ($1 == by_name || $1 == by_dev) {print $2; exit}' /proc/mounts)"
+	if [ -z "$mountpoint" ]; then
+		mountpoint=/overlay
+		mkdir -p "$mountpoint" || return 0
+		mount -t ubifs "$device:overlay" "$mountpoint" || { rb4011_storage_msg 'UBIFS unavailable; RAM mode'; return 0; }
+	fi
+	stored="$mountpoint/rb4011-clean-v1"
+	[ ! -L "$stored" ] && mkdir -p "$stored" && chmod 0700 "$stored" || { rb4011_storage_msg 'settings directory unavailable; RAM mode'; return 0; }
+	mounted=''
+	failed=0
+	for dir in etc root usr lib sbin bin www; do
+		# An installation may already provide a directory through a symlink into /usr.
+		[ -d "/$dir" ] && [ ! -L "/$dir" ] || continue
+		for layer in upper work; do
+			if [ -L "$stored/$dir.$layer" ] || ! mkdir -p "$stored/$dir.$layer"; then failed=1; break 2; fi
+		done
+		if ! mount -t overlay overlay -o "lowerdir=/$dir,upperdir=$stored/$dir.upper,workdir=$stored/$dir.work" "/$dir"; then failed=1; break; fi
+		mounted="$dir $mounted"
+	done
+	if [ "$failed" = 0 ] && grep -q ' /etc overlay ' /proc/mounts; then
+		rb4011_storage_msg "persistent configuration on $device:overlay/rb4011-clean-v1"
+	else
+		for dir in $mounted; do umount "/$dir"; done
+		rb4011_storage_msg 'write layers incomplete; RAM mode'
+	fi
+}
+boot_hook_add initramfs rb4011_mount_settings

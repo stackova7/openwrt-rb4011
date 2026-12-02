@@ -1,0 +1,6 @@
+* text=auto eol=lf
+/source/** -text
+*.gz binary
+*.xz binary
+*.zip binary
+*.tar binary
